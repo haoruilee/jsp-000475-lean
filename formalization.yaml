@@ -1,0 +1,56 @@
+version: v0.4
+project:
+  name: "JSP-000475: No Covering System Has Pairwise Non-Dividing Moduli (Schinzel's Conjecture / Erdős #586)"
+  description: "Self-contained, pure-Mathlib Lean 4 formalization of Schinzel's conjecture (Erdős Problem #586 / JSP-000475): no finite covering system of the integers has moduli forming an antichain under divisibility. Proved via the Balister–Bollobás–Morris–Sahasrabudhe–Tiba distortion sieve with δ_0 = δ_1 = δ_2 = 0 and δ_i = 1/4 for p_i ≥ 7, 5-smooth antichain reciprocal bounds, a kernel-checked certificate up to p_419 = 2903, and an elementary Chebyshev 30-trick tail induction for all i ≥ 420."
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B25
+  - 11A07
+  - 11N36
+  - 68V20
+sources:
+- title: "On the Erdős covering problem: the density of the uncovered set"
+  authors:
+  - P. Balister
+  - B. Bollobás
+  - R. Morris
+  - J. Sahasrabudhe
+  - M. Tiba
+  type: paper
+  location: "https://arxiv.org/abs/1811.03547"
+  relationship: formalizes
+  note: "Invent. Math. 228 (2022), 377–414; Section 9 (Schinzel's conjecture), Lemmas 9.2–9.4, and Sections 2–3 (distortion sieve)."
+- title: "Redukcja pewnych zagadnień dotyczących układów kongruencji do zagadnień dotyczących równań w ciele liczb wymiernych"
+  authors:
+  - A. Schinzel
+  type: paper
+  location: "https://www.erdosproblems.com/586"
+  relationship: background
+  note: "Problem statement origin (1967), motivated by Erdős–Selfridge; Erdős Problem '#586'."
+status:
+  scope: "Complete unconditional pure-Mathlib proof of Erdos586.erdos_586 and the unfolded pure-Mathlib statement JSP000475Audit.ambient_erdos_586_pure_mathlib."
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos586.erdos_586
+  - JSP000475Audit.ambient_erdos_586_pure_mathlib
+  - JSP000475Palomar.ambient_erdos_586_pure_mathlib
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: "Directed, reviewed, and verified by @haoruilee; clean-room pure-Mathlib v4.36.0 proof with zero sorry, zero custom axioms, and zero native_decide."
+review:
+  status: "Pre-submission verification in progress; independent maintainer review pending."
